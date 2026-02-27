@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xếp Loại Học Lực</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #c3ecff, #e4d9ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 6px;
+    margin: 4px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#calculate {
+    background: #6c63ff;
+    color: white;
+}
+
+#reset {
+    background: #ddd;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>XẾP LOẠI HỌC LỰC</h2>
+
+<input type="number" id="toan" placeholder="Toán">
+<input type="number" id="van" placeholder="Văn">
+<input type="number" id="anh" placeholder="Anh">
+<input type="number" id="ly" placeholder="Lý">
+<input type="number" id="hoa" placeholder="Hóa">
+<input type="number" id="sinh" placeholder="Sinh">
+<input type="number" id="su" placeholder="Sử">
+<input type="number" id="dia" placeholder="Địa">
+
+<button id="calculate" onclick="tinh()">TÍNH KẾT QUẢ</button>
+<button id="reset" onclick="resetForm()">RESET</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+
+function tinh() {
+    let mon = ["toan","van","anh","ly","hoa","sinh","su","dia"];
+    let tong = 0;
+
+    for(let i=0;i<mon.length;i++){
+        let diem = parseFloat(document.getElementById(mon[i]).value);
+        if(isNaN(diem) || diem < 0 || diem > 10){
+            alert("Điểm phải từ 0 đến 10!");
+            return;
+        }
+        tong += diem;
+    }
+
+    let tb = tong / mon.length;
+    let loai = "";
+
+    let toan = parseFloat(document.getElementById("toan").value);
+    let van = parseFloat(document.getElementById("van").value);
+
+    if(tb >= 8 && toan >=5 && van >=5){
+        loai = "Giỏi";
+        document.getElementById("result").style.color = "green";
+    } else if(tb >= 6.5){
+        loai = "Khá";
+        document.getElementById("result").style.color = "blue";
+    } else {
+        loai = "Trung bình";
+        document.getElementById("result").style.color = "orange";
+    }
+
+    document.getElementById("result").innerHTML =
+        "Điểm trung bình: " + tb.toFixed(2) + "<br>Xếp loại: " + loai;
+
+    localStorage.setItem("lastResult",
+        "Điểm trung bình: " + tb.toFixed(2) + " - Xếp loại: " + loai);
+}
+
+function resetForm(){
+    let inputs = document.querySelectorAll("input");
+    inputs.forEach(input => input.value = "");
+    document.getElementById("result").innerHTML = "";
+}
+
+window.onload = function(){
+    let saved = localStorage.getItem("lastResult");
+    if(saved){
+        document.getElementById("result").innerHTML = saved;
+    }
+}
+
+</script>
+
+</body>
+</html>
